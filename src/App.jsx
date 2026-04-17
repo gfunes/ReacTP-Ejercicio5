@@ -9,9 +9,9 @@ function App() {
       <main>
         <section className="border border-primary m-5 text-center">
           <h1 className="mt-4">Bienvenido</h1>
-          <h3 className="m-3">Ingrese sus Tareas</h3>
+          <h3 className="m-3">Ingrese el  <Color></Color></h3>
           <div>
-          <FormTarea></FormTarea>
+          <FormColor></FormColor>
           </div>
         </section>
       </main>
