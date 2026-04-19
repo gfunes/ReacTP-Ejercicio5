@@ -1,58 +1,56 @@
 import { useState } from "react";
-import ListaTarea from "./ListaTarea";
-import ItemTarea from "./ItemTarea";
+import Card from "./Card";
 
 
-const FormTarea = () => {
- 
- const [arrayTareas, setArrayTareas] = useState ([])
- const [tarea,setTarea]= useState('')
- 
- 
- const handleSubmit =(e)=> {
-    e.preventDefault()
-  // valido las tareas si no se repiten y sin espacios
-    const tareaBuscada = arrayTareas.find((ItemTarea)=> ItemTarea.toLowerCase() == tarea.toLowerCase().trim() )
-    console.log(tareaBuscada)
-    if(tareaBuscada){
-        return alert('La tarea ya existe')
+const FormColor = () => {
+  const [arrayColores, setArrayColores] = useState([]);
+  const [color, setColor] = useState("");
 
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    // valido las tareas si no se repiten y sin espacios
+    const colorBuscado = arrayColores.find((ItemColor) => ItemColor.toLowerCase() === color.toLowerCase().trim());
+    console.log(colorBuscado);
+    if (colorBuscado) {
+      return alert("El color ya existe");
     }
     //agregar las "tarea "dentro del arrayTareas
-    setArrayTareas([...arrayTareas, tarea.trim()])
+    setArrayColores([...arrayColores, color.trim()]);
     // copia todo el array tarea y despues el agrega la nueva "tarea"
 
-    setTarea('')
-    // para limpiar el imput 
+    setColor("");
+    // para limpiar el imput
     // renderizo de nuevo el state
     // mirar value={tarea}
+  };
 
-
- }
-
- const borrarTarea =(nombreTarea) => {
-const arrayFiltrado= arrayTareas.filter((itemTarea)=>itemTarea !== nombreTarea )
-//actializar el State
-setArrayTareas(arrayFiltrado)
- }
-    return (
+  const borrarColor = (nombreColor) => {
+    const arrayFiltrado = arrayColores.filter(
+      (itemColor) => itemColor !== nombreColor,
+    );
+    //actializar el State
+    setArrayColores(arrayFiltrado);
+  };
+  return (
     <section>
-      <form onSubmit={handleSubmit} className="m-5" >
+      <form onSubmit={handleSubmit} >
         <div className="mb-3 d-flex">
           <input
             type="text"
             className="form-control"
-            id="tarea"
-            placeholder="Ingresa un tarea"
-            onChange={(e)=> setTarea(e.target.value)}
-            value={tarea}
+            id="color"
+            placeholder="Ingresa un color"
+            onChange={(e) => setColor(e.target.value)}
+            value={color}
           />
           <button className="btn btn-primary">Cargar</button>
         </div>
       </form>
-       <ListaTarea arrayTareasProps={arrayTareas} BorrarTareaProps={borrarTarea}/>
-    </section>
+      <div className="row">
+         <Card arrayColoresProps={arrayColores} borrarColorProps={borrarColor}></Card>
+      </div>
+      </section>
   );
 };
 
-export default FormTarea;
+export default FormColor;
