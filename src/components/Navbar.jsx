@@ -5,7 +5,7 @@ const Navbar = () => {
     <nav className="navbar navbar-expand-lg bg-body-tertiary">
       <div className="container-fluid">
         <a className="navbar-brand" href="#">
-          Lista de Tareas
+          Paleta de Colores - TP Nro. 5 
         </a>
         <button
           className="navbar-toggler"
